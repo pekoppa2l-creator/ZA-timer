@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAタイマー ⏱️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== ユーザー選択画面 ===== -->
+    <div id="user-select-screen" class="screen">
+        <div class="card user-select-card">
+            <h1>⏱️ ZAタイマー</h1>
+            <p class="subtitle">だれが つかう？</p>
+            <div class="user-btn-group">
+                <button class="user-btn karin-btn" onclick="selectUser('karin')">
+                    <span class="user-emoji">👧</span>
+                    <span class="user-label">かりん</span>
+                </button>
+                <button class="user-btn ao-btn" onclick="selectUser('ao')">
+                    <span class="user-emoji">👦</span>
+                    <span class="user-label">あお</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== タイマーメイン画面 ===== -->
+    <div id="timer-screen" class="screen hidden">
+        <div class="card timer-card">
+
+            <!-- ユーザー表示 & 切り替えボタン -->
+            <div class="top-bar">
+                <div id="user-display" class="user-display"></div>
+                <button class="change-user-btn" onclick="goToUserSelect()">← かえる</button>
+            </div>
+
+            <h1>⏱️ ZAタイマー</h1>
+
+            <!-- タイマー本体 -->
+            <div id="timer-display" class="timer-display">
+                <span id="time-text">60:00</span>
+            </div>
+
+            <!-- 開始・停止ボタン -->
+            <div class="control-btns">
+                <button id="start-btn" class="ctrl-btn start-btn" onclick="startTimer()">▶ かいし</button>
+                <button id="stop-btn"  class="ctrl-btn stop-btn"  onclick="stopTimer()" disabled>⏸ ていし</button>
+            </div>
+
+            <!-- お手伝いボーナス -->
+            <div class="bonus-section">
+                <p class="bonus-title">🌟 おてつだいボーナス</p>
+                <div class="bonus-row">
+                    <input id="bonus-input" class="bonus-input" type="number" min="1" max="60" value="5" placeholder="ふん" />
+                    <span class="bonus-unit">ふん</span>
+                    <button class="bonus-btn" onclick="addBonus()">＋ついか</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

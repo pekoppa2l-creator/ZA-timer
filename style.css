@@ -1,0 +1,297 @@
+/* =========================================
+   ZAタイマー — チンクエ・テッレ風パステルデザイン
+   ========================================= */
+
+/* --- リセット & 基本設定 --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+    background-color: #fff9d6;   /* 優しいパステルイエロー */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+}
+
+/* --- 画面（ユーザー選択 / タイマー） --- */
+.screen {
+    width: 100%;
+    max-width: 420px;
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- メインカード --- */
+.card {
+    background: #fff;
+    border-radius: 28px;
+    padding: 28px 24px 32px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+    text-align: center;
+}
+
+h1 {
+    font-size: 28px;
+    color: #e8703a;   /* テラコッタオレンジ */
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #888;
+    margin-bottom: 28px;
+}
+
+/* =========================================
+   ユーザー選択
+   ========================================= */
+.user-select-card {
+    margin-top: 20px;
+}
+
+.user-btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.user-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 24px 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    /* ぷっくり立体感 */
+    box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.user-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+}
+
+/* かりん — パステルピンク */
+.karin-btn {
+    background: #ffb3d9;
+    color: #c0256f;
+}
+.karin-btn:hover { background: #ffa0c8; }
+
+/* あお — パステルターコイズ */
+.ao-btn {
+    background: #a8e6e0;
+    color: #1a6c6c;
+}
+.ao-btn:hover { background: #8fd8d0; }
+
+.user-emoji {
+    font-size: 48px;
+    line-height: 1;
+}
+
+.user-label {
+    font-size: 20px;
+}
+
+/* =========================================
+   タイマー画面
+   ========================================= */
+
+/* --- 上部バー --- */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.user-display {
+    font-size: 20px;
+    font-weight: bold;
+    color: #555;
+}
+
+.change-user-btn {
+    background: #f0f0f0;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    color: #666;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.change-user-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+}
+
+/* --- タイマー表示（数字） --- */
+.timer-display {
+    background: #a8e6e0;   /* ターコイズ（デフォルト） */
+    border-radius: 20px;
+    padding: 32px 16px;
+    margin: 20px 0;
+    transition: background-color 0.6s ease;
+    box-shadow: inset 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* 残り30分未満 → オレンジ */
+.timer-display.warn-orange {
+    background: #ffb347;
+}
+
+/* 残り10分未満 → 赤ピンク */
+.timer-display.warn-red {
+    background: #ff6b8a;
+}
+
+#time-text {
+    font-size: 72px;
+    font-weight: bold;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    letter-spacing: 2px;
+}
+
+/* --- 操作ボタン --- */
+.control-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ctrl-btn {
+    border: none;
+    border-radius: 20px;
+    padding: 16px 10px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.ctrl-btn:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.15);
+}
+
+.ctrl-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* かいしボタン — パステルグリーン */
+.start-btn {
+    background: #b5e8a0;
+    color: #2d6a1a;
+    box-shadow: 0 6px 0 #7ab86a;
+}
+.start-btn:hover:not(:disabled) { background: #a0dc88; }
+
+/* ていしボタン — パステルイエロー */
+.stop-btn {
+    background: #ffe08a;
+    color: #7a5a00;
+    box-shadow: 0 6px 0 #c9a830;
+}
+.stop-btn:hover:not(:disabled) { background: #ffd46a; }
+
+/* --- ボーナスセクション --- */
+.bonus-section {
+    background: #fff3e0;
+    border-radius: 20px;
+    padding: 18px 16px;
+}
+
+.bonus-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e8703a;
+    margin-bottom: 12px;
+}
+
+.bonus-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.bonus-input {
+    width: 70px;
+    font-size: 22px;
+    text-align: center;
+    border: 2px solid #f0c080;
+    border-radius: 12px;
+    padding: 6px 4px;
+    outline: none;
+    background: #fff;
+    color: #333;
+}
+.bonus-input:focus { border-color: #e8703a; }
+
+.bonus-unit {
+    font-size: 16px;
+    color: #888;
+}
+
+.bonus-btn {
+    background: #ffb347;
+    color: #fff;
+    border: none;
+    border-radius: 16px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #cc7a10;
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+.bonus-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #cc7a10;
+}
+.bonus-btn:hover { background: #f0a030; }
+
+/* =========================================
+   かりん用テーマ（ユーザー切り替え時に付与）
+   ========================================= */
+.theme-karin .timer-display {
+    background: #ffb3d9;   /* ピンク */
+}
+.theme-karin #time-text { color: #fff; }
+.theme-karin h1 { color: #c0256f; }
+
+/* あお用テーマ（デフォルトのターコイズでOK） */
+.theme-ao .timer-display {
+    background: #a8e6e0;
+}
+
+/* =========================================
+   レスポンシブ — スマホ向け微調整
+   ========================================= */
+@media (max-width: 400px) {
+    #time-text { font-size: 58px; }
+    .ctrl-btn   { font-size: 16px; padding: 14px 8px; }
+}
